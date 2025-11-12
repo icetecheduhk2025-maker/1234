@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Company 1 Annual Business Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        .slide { margin-bottom: 40px; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        h1, h2, h3 { color: #2c3e50; }
+        .chart-container { width: 100%; height: 400px; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Company 1 Annual Business Report – Round 4 to Round 8</h1>
+
+    <!-- Slide 1: Comparative Balance Sheet Analysis -->
+    <div class="slide">
+        <h2>1. Comparative Balance Sheet Analysis (Round 4-8)</h2>
+        <div class="chart-container">
+            <canvas id="balanceSheetChart"></canvas>
+        </div>
+        <p>Caption: Data sourced from Balance Sheet attachments for Round 4, 5, 6, 7, 8. Key assets (Cash, Raw Material Inventory, Equipment Book Value) and liabilities (Bank Loan, Owners’ Equity) are compared.</p>
+    </div>
+
+    <!-- Slide 2: DuPont Analysis (ROE Breakdown) -->
+    <div class="slide">
+        <h2>2. DuPont Analysis – Return on Equity (ROE) Trend</h2>
+        <div class="chart-container">
+            <canvas id="dupontChart"></canvas>
+        </div>
+        <p>Caption: Data sourced from DuPont chart attachments for Round 4, 5, 6, 7, 8. ROE is decomposed into Net Profit Margin, Asset Turnover, and Equity Multiplier.</p>
+    </div>
+
+    <!-- Slide 3: Sales Revenue Competitive Analysis -->
+    <div class="slide">
+        <h2>3. Sales Revenue Competitive Analysis (Round 4-8)</h2>
+        <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+        <p>Caption: Data sourced from Cash Flow (Operating Activities - Revenue) in attachments for Round 4, 5, 6, 7, 8.</p>
+    </div>
+
+    <!-- Slide 4: Net Profit Changes Competitive Analysis -->
+    <div class="slide">
+        <h2>4. Net Profit Changes Competitive Analysis (Round 4-8)</h2>
+        <div class="chart-container">
+            <canvas id="netProfitChart"></canvas>
+        </div>
+        <p>Caption: Data derived from DuPont chart attachments (Net Profit After Tax) for Round 4, 5, 6, 7, 8.</p>
+    </div>
+
+    <!-- Slide 5: Owners’ Equity Changes Competitive Analysis -->
+    <div class="slide">
+        <h2>5. Owners’ Equity Changes Competitive Analysis (Round 4-8)</h2>
+        <div class="chart-container">
+            <canvas id="ownersEquityChart"></canvas>
+        </div>
+        <p>Caption: Data sourced from Balance Sheet (Owners’ Equity) in attachments for Round 4, 5, 6, 7, 8.</p>
+    </div>
+
+    <!-- Slide 6: Recommendations -->
+    <div class="slide">
+        <h2>6. Recommendations for Future Growth</h2>
+        <h3>Sales & Market Share</h3>
+        <ul>
+            <li>Invest in market research to identify unmet needs in Market 1-4 and launch targeted marketing campaigns. Leverage the revenue peak in Round 6 to replicate success via customer segmentation.</li>
+            <li>Optimize pricing strategies (e.g., dynamic pricing) and expand distribution channels to capture more market share.</li>
+        </ul>
+        <h3>Net Present Value (NPV) & Net Profit Margin</h3>
+        <ul>
+            <li>Reduce raw material costs by negotiating long-term supplier contracts (note raw material unit prices fluctuate, e.g., Round 4: $1.68, Round 8: $1.47 – capitalize on lower prices).</li>
+            <li>Streamline operations to cut “Expenditure paid by cash” (seen in Cash Flow) and focus on high-margin products, as evidenced by the net profit margin improvement post-Round 5.</li>
+            <li>For NPV, prioritize equipment investments with clear ROI (e.g., Round 6-7 equipment investments correlated with revenue stability) and manage debt levels (reduce bank loan reliance as in Round 8 to lower interest expenses).</li>
+        </ul>
+    </div>
+
+    <!-- Slide 7: Outlook & Conclusion -->
+    <div class="slide">
+        <h2>7. Outlook for Coming Year & Conclusion</h2>
+        <p>Under our leadership, the company transformed from negative profitability (Round 4-5) to consistent positive net profit (Round 6-8), with owners’ equity growing by <strong>$704,151 - $6,489,501 = $55,650</strong> from Round 4 to Round 8. Revenue and operational efficiency (seen in DuPont’s net profit margin and asset turnover) improved significantly.</p>
+        <p>Next year, we will build on this momentum by focusing on market share expansion, cost optimization, and strategic investments. The foundation laid in Rounds 6-8 positions us for sustained growth, making this period a testament to successful leadership and operational excellence.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Balance Sheet Chart
+        const balanceSheetCtx = document.getElementById('balanceSheetChart').getContext('2d');
+        new Chart(balanceSheetCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Round 4', 'Round 5', 'Round 6', 'Round 7', 'Round 8'],
+                datasets: [
+                    { label: 'Cash', data: [0, 0, 1220514, 1404962, 971691], backgroundColor: 'rgba(54, 162, 235, 0.6)' },
+                    { label: 'Raw Material Inventory', data: [2507160, 4234541, 3789839, 3233200, 2587424], backgroundColor: 'rgba(255, 99, 132, 0.6)' },
+                    { label: 'Equipment Book Value', data: [9264033, 9324532, 9333140, 9341479, 9349558], backgroundColor: 'rgba(255, 206, 86, 0.6)' },
+                    { label: 'Bank Loan', data: [5100000, 6281692, 7314002, 6664002, 6064002], backgroundColor: 'rgba(75, 192, 192, 0.6)' },
+                    { label: 'Owners’ Equity', data: [6489501, 6445071, 7029491, 7363998, 7204151], backgroundColor: 'rgba(153, 102, 255, 0.6)' }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Amount ($)' } } }
+            }
+        });
+
+        // DuPont Chart
+        const dupontCtx = document.getElementById('dupontChart').getContext('2d');
+        new Chart(dupontCtx, {
+            type: 'line',
+            data: {
+                labels: ['Round 4', 'Round 5', 'Round 6', 'Round 7', 'Round 8'],
+                datasets: [
+                    { label: 'ROE', data: [-1.70, -0.69, 8.31, 8.62, 1.95], borderColor: 'rgba(54, 162, 235, 1)', tension: 0.3 },
+                    { label: 'Net Profit Margin', data: [-1.82, -0.57, 6.19, 6.76, 1.79], borderColor: 'rgba(255, 99, 132, 1)', tension: 0.3 },
+                    { label: 'Asset Turnover', data: [0.51, 0.58, 0.66, 0.67, 0.59], borderColor: 'rgba(255, 206, 86, 1)', tension: 0.3 },
+                    { label: 'Equity Multiplier', data: [1.81, 2.10, 2.04, 1.90, 1.84], borderColor: 'rgba(75, 192, 192, 1)', tension: 0.3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { title: { display: true, text: 'Percentage / Ratio' } } }
+            }
+        });
+
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Round 4', 'Round 5', 'Round 6', 'Round 7', 'Round 8'],
+                datasets: [{
+                    label: 'Sales Revenue',
+                    data: [6053854, 7813194, 9433950, 9382714, 7826613],
+                    backgroundColor: 'rgba(153, 102, 255, 0.6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Revenue ($)' } } }
+            }
+        });
+
+        // Net Profit Chart
+        const netProfitCtx = document.getElementById('netProfitChart').getContext('2d');
+        new Chart(netProfitCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Round 4', 'Round 5', 'Round 6', 'Round 7', 'Round 8'],
+                datasets: [{
+                    label: 'Net Profit After Tax',
+                    data: [-110240, -44497, 584420, 634595, 140178],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { title: { display: true, text: 'Profit ($)' } } }
+            }
+        });
+
+        // Owners’ Equity Chart
+        const ownersEquityCtx = document.getElementById('ownersEquityChart').getContext('2d');
+        new Chart(ownersEquityCtx, {
+            type: 'line',
+            data: {
+                labels: ['Round 4', 'Round 5', 'Round 6', 'Round 7', 'Round 8'],
+                datasets: [{
+                    label: 'Owners’ Equity',
+                    data: [6489501, 6445071, 7029491, 7363998, 7204151],
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    tension: 0.3,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: false, title: { display: true, text: 'Equity ($)' } } }
+            }
+        });
+    </script>
+</body>
+</html>
